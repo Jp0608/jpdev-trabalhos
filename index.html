@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPDEV · Trabalhos</title>
+<meta name="description" content="Alguns sites desenvolvidos por João Pedro · JPDEV">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  header { max-width:1120px; margin:0 auto; padding:72px 24px 40px; }
+  header h1 { font-size:15px; font-weight:600; letter-spacing:.02em; }
+  header p { font-size:15px; color:var(--muted); margin-top:4px; }
+  main { max-width:1120px; margin:0 auto; padding:0 24px 96px; display:grid; grid-template-columns:repeat(2,1fr); gap:48px 32px; }
+  a.card { color:inherit; text-decoration:none; display:block; }
+  .shot { aspect-ratio:16/10; overflow:hidden; border-radius:10px; border:1px solid var(--line); background:#fff; }
+  .shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .6s ease; }
+  a.card:hover .shot img { transform:scale(1.03); }
+  .meta { display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; gap:12px; }
+  .meta h2 { font-size:15px; font-weight:500; }
+  .meta span { font-size:13px; color:var(--muted); white-space:nowrap; }
+  footer { max-width:1120px; margin:0 auto; padding:0 24px 48px; font-size:13px; color:var(--muted); }
+  @media (max-width:720px) { header { padding:48px 16px 28px; } main { grid-template-columns:1fr; gap:36px; padding:0 16px 64px; } footer { padding:0 16px 40px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>João Pedro · JPDEV</h1>
+  <p>Alguns dos meus trabalhos</p>
+</header>
+<main>
+  <a class="card" href="https://pedro-paulo-pacheco.vercel.app" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/pacheco.jpg" alt="Site de arquitetura e interiores" loading="lazy"></div>
+    <div class="meta"><h2>Pedro Paulo Pacheco</h2><span>Arquitetura e interiores</span></div>
+  </a>
+  <a class="card" href="https://lucas-vieira-previa.vercel.app" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/lucas.jpg" alt="Site de nutricionista" loading="lazy"></div>
+    <div class="meta"><h2>Lucas Vieira</h2><span>Nutricionista</span></div>
+  </a>
+  <a class="card" href="https://verta-odontologia.vercel.app" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/verta.jpg" alt="Site de clínica odontológica" loading="lazy"></div>
+    <div class="meta"><h2>Verta Odontologia</h2><span>Clínica odontológica</span></div>
+  </a>
+  <a class="card" href="https://two-brothers-burguer.vercel.app" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/twobrothers.jpg" alt="Site de hamburgueria" loading="lazy"></div>
+    <div class="meta"><h2>Two Brothers Burguer</h2><span>Hamburgueria</span></div>
+  </a>
+  <a class="card" href="https://dogburguer.com.br" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/dogburguer.jpg" alt="Site de hamburgueria" loading="lazy"></div>
+    <div class="meta"><h2>Dog Burguer</h2><span>Hamburgueria</span></div>
+  </a>
+  <a class="card" href="https://gc-eventos.vercel.app" target="_blank" rel="noopener">
+    <div class="shot"><img src="img/gceventos.jpg" alt="Site de cerimonial e eventos" loading="lazy"></div>
+    <div class="meta"><h2>GC Eventos</h2><span>Cerimonial e eventos</span></div>
+  </a>
+</main>
+<footer>© 2026 JPDEV</footer>
+</body>
+</html>
