@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kilo · Academia de musculação, cross e lutas</title>
+  <meta name="description" content="Musculação, cross e lutas com professor no salão do primeiro ao último horário. Agende a sua aula experimental, por nossa conta.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- Primeira pintura: a cor de fundo do tema e o estilo crítico do hero vêm aqui, antes da folha do site (que vem em
+       <link> e segura a pintura até chegar; nunca pelo JS). ?tema=osso|brasa|cobalto|mono troca a paleta.
+       Os textos que entram por marco só se escondem com o JS no ar (classe .js): se ele não subir em 4 s, a trava
+       cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var FUNDOS = { carvao: '#070707', mono: '#070707', osso: '#e9e6df', brasa: '#f01810', cobalto: '#1b3bff' };
+      var tema = new URLSearchParams(location.search).get('tema');
+      if (!FUNDOS[tema]) tema = 'carvao';
+      d.dataset.tema = tema;
+      d.style.backgroundColor = FUNDOS[tema];
+      document.querySelector('meta[name="theme-color"]').content = FUNDOS[tema];
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__kiloViva) { d.classList.remove('js'); d.classList.add('sem-peca'); } }, 4000);
+    })();
+  </script>
+  <style>html{color:#f2f0ea;background:#070707}body{margin:0}.js .marco,.js .sobe{opacity:0}</style>
+  <!-- sem JavaScript: um anel desenhado no lugar do "O" que a peça 3D ocuparia -->
+  <noscript><style>.vaga--o,.vaga--rodape{border-radius:50%;box-shadow:inset 0 0 0 .24em}</style></noscript>
+  <script type="module" crossorigin src="./assets/index-abUzyTeh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-9EWFSheC.css">
+</head>
+<body>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <header class="barra">
+  <a class="barra__marca" href="#topo" aria-label="Kilo, voltar ao início">
+    <span aria-hidden="true">Kil</span><svg class="barra__o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="11"/></svg>
+  </a>
+  <nav class="barra__links" aria-label="Seções">
+    <a href="#modalidades" data-secao="modalidades">Modalidades</a>
+    <a href="#estrutura" data-secao="estrutura">Estrutura</a>
+    <a href="#planos" data-secao="planos">Planos</a>
+    <a href="#horarios" data-secao="horarios">Horários</a>
+    <a href="#duvidas" data-secao="duvidas">Dúvidas</a>
+  </nav>
+  <a class="barra__cta" href="#contato">Aula experimental</a>
+</header>
+
+
+  <main>
+    <section class="hero" id="topo">
+  <div class="hero__palco">
+    <h1 class="hero__titulo">
+      <span class="mascara"><span class="sobe hero__l1" style="--i:0"><span>Mais</span> <span>um</span></span></span>
+      <span class="mascara"><span class="sobe" style="--i:1">Quil<span class="vaga vaga--o" data-vaga="hero" data-forma="anilha" data-pose="-10 20 0"><span class="so-leitor">o</span></span></span></span>
+    </h1>
+    <div class="hero__pe">
+      <p class="hero__texto marco" style="--i:4">Musculação, cross e lutas com professor no salão do primeiro ao último horário. A sua primeira aula é por nossa conta.</p>
+      <div class="hero__acoes marco" style="--i:5">
+        <a class="botao botao--cheio" href="#contato">Agendar aula experimental<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="botao botao--linha" href="#planos">Ver planos</a>
+      </div>
+    </div>
+  </div>
+  <ul class="hero__fatos marco" style="--i:6">
+    <li>Seg a sex <b>5h às 23h</b></li>
+    <li>Sáb, dom e feriados <b>8h às 18h</b></li>
+  </ul>
+</section>
+
+
+    <section class="manifesto secao" id="sobre">
+  <div class="miolo">
+    <h2 class="manifesto__texto" data-acende>
+      <span class="vaga vaga--capitular" data-vaga="manifesto" data-forma="anilha" data-pose="-24 -34 10" data-voo="0.05 0.84"></span>A Kilo é uma academia de bairro montada como centro de treinamento: salão de musculação completo, área de cross, tatame e professor por perto do primeiro ao último horário. Aqui ninguém treina sozinho, e a carga sobe um quilo de cada vez.
+    </h2>
+  </div>
+</section>
+
+
+    <section class="mod" id="modalidades" data-cena aria-labelledby="mod-titulo">
+  <div class="mod__palco" data-palco>
+    <div class="mod__quadro" data-passo-atual="0">
+      <h2 class="rotulo mod__rotulo" id="mod-titulo">Modalidades</h2>
+
+      <div class="mod__faixa" aria-hidden="true">
+        <div class="mod__nums">
+          <span class="mod__giga is-ativo"><span>01</span></span>
+          <span class="mod__giga"><span>02</span></span>
+          <span class="mod__giga"><span>03</span></span>
+        </div>
+        <div class="mod__nomes">
+          <span class="mod__giga is-ativo"><span>Força</span></span>
+          <span class="mod__giga"><span>Cross</span></span>
+          <span class="mod__giga"><span>Luta</span></span>
+        </div>
+      </div>
+
+      <!-- a peça pousa aqui e troca de forma a cada modalidade (uma forma por passo, na ordem) -->
+      <span class="vaga vaga--mod" data-vaga="modalidades" data-formas="halter kettlebell saco" data-preso></span>
+
+      <div class="mod__baixo">
+        <div class="mod__textos">
+          <article class="mod__passo is-ativo">
+            <h3>Musculação</h3>
+            <p>Máquinas articuladas, cabos e uma área de peso livre de verdade. O professor monta a sua ficha na primeira semana e revisa a cada dois meses.</p>
+          </article>
+          <article class="mod__passo">
+            <h3>Cross e funcional</h3>
+            <p>Turmas pequenas de 50 minutos, com kettlebell, corda, caixa e barra. Todo treino tem a versão de quem começa e a de quem já compete.</p>
+          </article>
+          <article class="mod__passo">
+            <h3>Boxe, muay thai e jiu-jítsu</h3>
+            <p>Tatame de 90 m², oito sacos de pancada e ringue de treino. As aulas vão do primeiro soco ao sparring, com equipamento da casa.</p>
+          </article>
+        </div>
+        <div class="mod__listas">
+          <ul class="mod__lista is-ativo">
+            <li style="--i:0">Ficha individual</li>
+            <li style="--i:1">Avaliação física</li>
+            <li style="--i:2">Peso livre até 50 kg</li>
+            <li style="--i:3">Máquinas articuladas</li>
+            <li style="--i:4">Professor no salão</li>
+          </ul>
+          <ul class="mod__lista">
+            <li style="--i:0">Turmas de até 14 alunos</li>
+            <li style="--i:1">Kettlebells de 4 a 32 kg</li>
+            <li style="--i:2">Levantamento olímpico</li>
+            <li style="--i:3">Treino do dia no painel</li>
+            <li style="--i:4">Aula de técnica aos sábados</li>
+          </ul>
+          <ul class="mod__lista">
+            <li style="--i:0">Boxe</li>
+            <li style="--i:1">Muay thai</li>
+            <li style="--i:2">Jiu-jítsu</li>
+            <li style="--i:3">Luvas e caneleiras da casa</li>
+            <li style="--i:4">Turmas só de mulheres</li>
+          </ul>
+        </div>
+        <div class="mod__nav">
+          <button class="mod__ir" type="button" data-ir="-1" aria-label="Modalidade anterior" disabled>
+            <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Anterior</span>
+          </button>
+          <button class="mod__ir" type="button" data-ir="1" aria-label="Próxima modalidade">
+            <span>Próxima</span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <section class="estrutura secao" id="estrutura">
+  <div class="miolo">
+    <header class="secao__cabeca estrutura__cabeca">
+      <h2 class="titulo"><span class="mascara"><span class="sobe">Espaço de sobra</span></span><span class="mascara"><span class="sobe" style="--i:1">para treinar pesado</span></span></h2>
+      <span class="vaga vaga--estrutura" data-vaga="estrutura" data-forma="bola"></span>
+    </header>
+    <div class="estrutura__fotos">
+      <figure class="foto marco" style="--i:0">
+        <div class="foto__quadro"><img src="./fotos/salao.webp" alt="Salão de musculação com fileiras de máquinas" width="900" height="1125" loading="lazy" decoding="async"></div>
+        <figcaption>Salão de musculação</figcaption>
+      </figure>
+      <figure class="foto foto--alta marco" style="--i:1">
+        <div class="foto__quadro"><img src="./fotos/peso-livre.webp" alt="Aluna fazendo levantamento terra na área de peso livre" width="900" height="1200" loading="lazy" decoding="async"></div>
+        <figcaption>Área de peso livre</figcaption>
+      </figure>
+      <figure class="foto marco" style="--i:2">
+        <div class="foto__quadro"><img src="./fotos/tatame.webp" alt="Treino de boxe no tatame, com sacos de pancada ao fundo" width="900" height="1125" loading="lazy" decoding="async"></div>
+        <figcaption>Tatame e sacos</figcaption>
+      </figure>
+    </div>
+    <dl class="estrutura__numeros">
+      <div class="marco" style="--i:0"><dt>1.200 m²</dt><dd>de salão, em dois andares</dd></div>
+      <div class="marco" style="--i:1"><dt>96</dt><dd>aparelhos e estações</dd></div>
+      <div class="marco" style="--i:2"><dt>3</dt><dd>salas de aula e um tatame</dd></div>
+      <div class="marco" style="--i:3"><dt>18 h</dt><dd>aberta por dia, de segunda a sexta</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+    <section class="planos secao" id="planos">
+  <div class="miolo">
+    <header class="secao__cabeca planos__cabeca">
+      <h2 class="titulo"><span class="mascara"><span class="sobe">Três planos,</span></span><span class="mascara"><span class="sobe" style="--i:1">nenhuma pegadinha</span></span></h2>
+      <p class="secao__sub marco" style="--i:2">Sem taxa de matrícula. No mensal, você cancela quando quiser.</p>
+      <span class="vaga vaga--planos" data-vaga="planos" data-forma="cadeado"></span>
+    </header>
+    <div class="planos__grade">
+      <article class="plano marco" style="--i:0">
+        <h3 class="plano__nome">Leve</h3>
+        <p class="plano__preco"><span>R$</span><b>99</b><span>/mês</span></p>
+        <p class="plano__nota">Para quem treina fora do horário de pico.</p>
+        <ul class="plano__lista">
+          <li>Musculação das 10h às 16h e depois das 21h</li>
+          <li>Ficha individual</li>
+          <li>Avaliação física na matrícula</li>
+        </ul>
+        <a class="botao botao--linha botao--largo" href="#contato" data-plano="Leve">Começar no Leve</a>
+      </article>
+      <article class="plano plano--destaque marco" style="--i:1">
+        <p class="plano__selo">Mais escolhido</p>
+        <h3 class="plano__nome">Livre</h3>
+        <p class="plano__preco"><span>R$</span><b>139</b><span>/mês</span></p>
+        <p class="plano__nota">A academia inteira, na hora que você puder.</p>
+        <ul class="plano__lista">
+          <li>Musculação em qualquer horário</li>
+          <li>Todas as aulas da grade</li>
+          <li>Avaliação física a cada três meses</li>
+          <li>Um convidado por mês</li>
+        </ul>
+        <a class="botao botao--cheio botao--largo" href="#contato" data-plano="Livre">Começar no Livre</a>
+      </article>
+      <article class="plano marco" style="--i:2">
+        <h3 class="plano__nome">Anual</h3>
+        <p class="plano__preco"><span>R$</span><b>109</b><span>/mês</span></p>
+        <p class="plano__nota">O plano Livre com desconto, em 12 meses.</p>
+        <ul class="plano__lista">
+          <li>Tudo do plano Livre</li>
+          <li>30 dias de trancamento no ano</li>
+          <li>Dois convidados por mês</li>
+          <li>Camiseta e garrafa da casa</li>
+        </ul>
+        <a class="botao botao--linha botao--largo" href="#contato" data-plano="Anual">Começar no Anual</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <section class="horarios secao" id="horarios">
+  <div class="miolo horarios__miolo">
+    <header class="secao__cabeca horarios__cabeca">
+      <h2 class="titulo"><span class="mascara"><span class="sobe">A grade</span></span><span class="mascara"><span class="sobe" style="--i:1">da semana</span></span></h2>
+      <p class="secao__sub marco" style="--i:2">Musculação livre todos os dias. As aulas têm vaga contada: reserve a sua pelo WhatsApp.</p>
+      <span class="vaga vaga--horarios" data-vaga="horarios" data-forma="cronometro"></span>
+    </header>
+    <div class="grade marco" style="--i:2">
+      <div class="grade__dias" role="tablist" aria-label="Dia da semana">
+        <button class="grade__dia" type="button" role="tab" data-dia="seg">Seg</button>
+        <button class="grade__dia" type="button" role="tab" data-dia="ter">Ter</button>
+        <button class="grade__dia" type="button" role="tab" data-dia="qua">Qua</button>
+        <button class="grade__dia" type="button" role="tab" data-dia="qui">Qui</button>
+        <button class="grade__dia" type="button" role="tab" data-dia="sex">Sex</button>
+        <button class="grade__dia" type="button" role="tab" data-dia="sab">Sáb</button>
+      </div>
+      <ol class="grade__aulas" role="tabpanel" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+
+    <section class="depoimentos secao" id="depoimentos">
+  <div class="miolo">
+    <header class="secao__cabeca depoimentos__cabeca">
+      <h2 class="titulo"><span class="mascara"><span class="sobe">Quem treina aqui,</span></span><span class="mascara"><span class="sobe" style="--i:1">fica</span></span></h2>
+      <span class="vaga vaga--depoimentos" data-vaga="depoimentos" data-forma="kettlebell" data-pose="-10 -30 8"></span>
+    </header>
+    <div class="depoimentos__grade">
+      <figure class="fala marco" style="--i:0">
+        <blockquote>Entrei para perder peso e acabei gostando de levantar. Em um ano, saí da barra vazia para 100 kg no terra.</blockquote>
+        <figcaption><b>Marina Duarte</b><span>Aluna há 2 anos</span></figcaption>
+      </figure>
+      <figure class="fala marco" style="--i:1">
+        <blockquote>O professor corrige o movimento na hora. Parece detalhe, mas foi isso que acabou com a minha dor no ombro.</blockquote>
+        <figcaption><b>Rafael Nunes</b><span>Aluno há 8 meses</span></figcaption>
+      </figure>
+      <figure class="fala marco" style="--i:2">
+        <blockquote>Treino às 5h30, antes do trabalho, e a academia já está funcionando inteira. Nunca esperei por aparelho.</blockquote>
+        <figcaption><b>Camila Prado</b><span>Aluna há 3 anos</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+    <section class="duvidas secao" id="duvidas">
+  <div class="miolo duvidas__miolo">
+    <header class="secao__cabeca duvidas__cabeca">
+      <h2 class="titulo"><span class="mascara"><span class="sobe">Antes</span></span><span class="mascara"><span class="sobe" style="--i:1">de vir</span></span></h2>
+      <span class="vaga vaga--duvidas" data-vaga="duvidas" data-forma="halter" data-pose="8 -22 -30"></span>
+    </header>
+    <div class="duvidas__lista">
+      <details class="duvida marco" style="--i:0" open>
+        <summary><span>Como funciona a aula experimental?</span><i aria-hidden="true"></i></summary>
+        <div class="duvida__corpo"><p>Você escolhe a modalidade e o período, a gente confirma o horário pelo WhatsApp e um professor acompanha o treino inteiro. Não custa nada e não precisa ser aluno.</p></div>
+      </details>
+      <details class="duvida marco" style="--i:1">
+        <summary><span>Tem taxa de matrícula ou fidelidade?</span><i aria-hidden="true"></i></summary>
+        <div class="duvida__corpo"><p>Não tem taxa de matrícula. O plano mensal pode ser cancelado quando você quiser; o anual dá desconto em troca dos 12 meses.</p></div>
+      </details>
+      <details class="duvida marco" style="--i:2">
+        <summary><span>Nunca treinei. Posso começar?</span><i aria-hidden="true"></i></summary>
+        <div class="duvida__corpo"><p>Pode e deve. Na primeira semana, o professor monta uma ficha para o seu nível e acompanha os primeiros treinos de perto.</p></div>
+      </details>
+      <details class="duvida marco" style="--i:3">
+        <summary><span>O que eu preciso levar?</span><i aria-hidden="true"></i></summary>
+        <div class="duvida__corpo"><p>Roupa de treino, tênis e uma toalha. Os vestiários têm armário com cadeado e chuveiro quente; nas lutas, as luvas são da casa.</p></div>
+      </details>
+      <details class="duvida marco" style="--i:4">
+        <summary><span>Posso trancar o plano?</span><i aria-hidden="true"></i></summary>
+        <div class="duvida__corpo"><p>No anual, você tranca por até 30 dias no ano, de uma vez ou em partes. No mensal, basta cancelar e voltar quando quiser.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+    <section class="contato secao" id="contato" data-fecho>
+  <div class="miolo contato__miolo">
+    <header class="contato__cabeca">
+      <h2 class="titulo contato__titulo"><span class="mascara"><span class="sobe">A primeira aula</span></span><span class="mascara"><span class="sobe" style="--i:1">é por nossa conta</span></span></h2>
+      <p class="secao__sub marco" style="--i:2">Escolha a modalidade e o período. A gente confirma o horário pelo WhatsApp no mesmo dia.</p>
+      <span class="vaga vaga--contato" data-vaga="contato" data-forma="anilha" data-pose="-12 24 0" data-voo="0.6 1"></span>
+    </header>
+    <form class="pedido marco" style="--i:2" novalidate>
+      <div class="pedido__campos">
+        <label class="campo">
+          <span class="campo__rotulo">Seu nome</span>
+          <input type="text" name="nome" autocomplete="name" required placeholder="Como a gente chama você">
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">WhatsApp</span>
+          <input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000">
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <fieldset class="escolha">
+          <legend class="campo__rotulo">Modalidade</legend>
+          <div class="escolha__opcoes">
+            <label><input type="radio" name="modalidade" value="Musculação" checked><span>Musculação</span></label>
+            <label><input type="radio" name="modalidade" value="Cross"><span>Cross</span></label>
+            <label><input type="radio" name="modalidade" value="Luta"><span>Luta</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="escolha">
+          <legend class="campo__rotulo">Período</legend>
+          <div class="escolha__opcoes">
+            <label><input type="radio" name="periodo" value="Manhã" checked><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+          </div>
+        </fieldset>
+        <button class="botao botao--cheio botao--largo" type="submit">Agendar aula experimental<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+      <div class="pedido__feito" role="status" aria-hidden="true">
+        <p class="pedido__feito-titulo">Pedido anotado</p>
+        <p class="pedido__feito-texto">A gente chama você no WhatsApp para confirmar o horário.</p>
+        <button class="elo pedido__de-novo" type="button"><span>Fazer outro pedido</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="rodape">
+  <div class="rodape__colunas">
+    <div>
+      <p class="rotulo">Endereço</p>
+      <p>Rua do Exemplo, 123<br>Centro</p>
+    </div>
+    <div>
+      <p class="rotulo">Horário</p>
+      <p>Seg a sex, 5h às 23h<br>Sáb, dom e feriados, 8h às 18h</p>
+    </div>
+    <div>
+      <p class="rotulo">Fale com a gente</p>
+      <p><a class="rodape__elo" href="https://wa.me/5500000000000">WhatsApp</a><br><a class="rodape__elo" href="https://instagram.com">Instagram</a></p>
+    </div>
+    <nav aria-label="Rodapé">
+      <p class="rotulo">Na página</p>
+      <p><a class="rodape__elo" href="#modalidades">Modalidades</a><br><a class="rodape__elo" href="#planos">Planos</a><br><a class="rodape__elo" href="#horarios">Horários</a></p>
+    </nav>
+  </div>
+  <p class="rodape__nome" aria-hidden="true"><span>Kil</span><span class="vaga vaga--rodape" data-vaga="rodape" data-forma="anilha" data-pose="-6 14 0"></span></p>
+  <p class="rodape__direitos">© 2026 Kilo</p>
+</footer>
+
+
+  <!-- a peça 3D: um canvas só, por cima da página inteira, sem roubar clique -->
+  <canvas class="peca" aria-hidden="true"></canvas>
+</body>
+</html>
