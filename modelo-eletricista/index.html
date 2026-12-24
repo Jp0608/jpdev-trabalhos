@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davi Moreno, eletricista</title>
-<meta name="claude:search" content="Site de portfólio de um eletricista fictício, feito como modelo para apresentar a clientes. Tem uma lâmpada que a pessoa puxa e que ilumina a sala, um quadro de luz em 3D que se desmonta com o scroll, serviços, trabalhos em estilo catálogo de streaming, dúvidas e um orçamento em perguntas que escreve a mensagem do WhatsApp.">
+<meta name="claude:search" content="Site de portfólio de um eletricista fictício, feito como modelo para apresentar a clientes. Tem uma lâmpada que a pessoa puxa e que ilumina a sala, um quadro de luz em 3D em tempo real que abre e se desmonta com o scroll, serviços, trabalhos em estilo catálogo de streaming, dúvidas e um orçamento em perguntas que escreve a mensagem do WhatsApp.">
 <meta name="description" content="Instalação, reforma e manutenção elétrica para casas e comércios. Você fala direto com quem faz.">
 <meta name="theme-color" content="#0f0d0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,7 +16,8 @@
 <meta property="og:image" content="https://jp0608.github.io/jpdev-trabalhos/modelo-eletricista/img/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="pular" href="#orcamento">Ir para o orçamento</a>
@@ -34,7 +35,7 @@
 </nav>
 
 <main id="main">
-<svg id="fio" aria-hidden="true"><path class="fio-base"/><path class="fio-vivo"/><circle class="fio-halo" r="13"/><circle class="fio-ponta" r="4.5"/></svg>
+<svg id="fio" aria-hidden="true"><path class="fio-base"/><path class="fio-vivo"/></svg><b class="fio-ponta" aria-hidden="true"></b>
 
 <section class="hero" id="inicio" data-nome="Início">
   <div class="palco">
@@ -68,7 +69,8 @@
 <section class="quadro" id="quadro" data-nome="Por dentro">
   <div class="palco">
     <div class="quadro-brilho"></div>
-    <canvas id="seq" width="1200" height="900" role="img" aria-label="Quadro de luz em 3D que se desmonta em camadas: porta, tampa, disjuntores, cabos, trilhos e caixa"></canvas>
+    <canvas id="cena3d" role="img" aria-label="Quadro de luz em 3D: a porta abre, a tampa sai e aparecem os disjuntores, os cabos, os trilhos e a caixa"></canvas>
+    <canvas id="seq" width="1200" height="900" aria-hidden="true" hidden></canvas>
     <div class="legendas" id="legendas">
       <div><h2>O que você não vê é o que faz diferença.</h2><p>Role para abrir um quadro de luz bem montado.</p></div>
       <div><h3>Cada circuito com nome.</h3><p>Faltou luz no quarto? Você abre a porta e sabe qual disjuntor olhar.</p></div>
@@ -129,7 +131,7 @@
   <div class="det-corpo"><div><p class="det-tipo" id="dTipo"></p><h2 id="dNome"></h2><p id="dTexto"></p></div><div><ul id="dItens"></ul><a class="botao" id="dQuero" href="#orcamento">Quero algo assim</a></div></div>
   <button class="fechar" id="dFecha" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -221,9 +221,10 @@ if (gl) {
     }; i.src = foto(n); });
   }
 }
-let ligadaEm = performance.now() + 500, W, H, cel, L, bh, px0, ang = .3, vang = 0, raio, vraio = 0, puxa = null, tocou = false, mx = null;
+const topo = {}; let ligadaEm = performance.now() + 500, W, H, cel, L, bh, px0, ang = .3, vang = 0, raio, vraio = 0, puxa = null, tocou = false, mx = null;
 if (calmo) ang = 0;
 function mede() {
+  topo.heroH = hero.offsetHeight; topo.quadro = qs.getBoundingClientRect().top + scrollY; topo.quadroH = qs.offsetHeight;
   W = innerWidth; H = $('.palco').clientHeight; cel = W <= 860;
   bh = cel ? Math.min(H * .34, 300) : Math.min(H * .46, 460); L = cel ? H * .3 : H * .43; px0 = cel ? W * .56 : W * .7; raio ??= L;
   const s = bh / 940; bulbo.style.width = 360 * s + 'px'; bulbo.style.height = bh + 'px';
@@ -248,8 +249,8 @@ function fisica(dt) {
 }
 const heroTexto = $('#heroTexto'), heroFim = $('#heroFim');
 function desenhaHero(t, dt) {
-  const r = hero.getBoundingClientRect(); if (r.bottom < 0) return;
-  const p = clamp(-r.top / (r.height - H * 2)); // o último trecho fica por baixo da próxima seção
+  if (scrollY > topo.heroH) return;
+  const p = clamp(scrollY / (topo.heroH - H * 2)); // o último trecho fica por baixo da próxima seção
   if (!calmo) { if (p > .02 && !puxa) { vang *= 1 - Math.min(1, dt * 2); } fisica(dt); }
   const sobe = suave(.12, .72, p) * -(L + bh), cheia = suave(.3, .82, p), liga = pisca(t) * (1 - suave(.55, .85, p));
   const b = pos(), s = bh / 940;
@@ -266,25 +267,37 @@ function desenhaHero(t, dt) {
   } else $('.hero-foto').style.filter = `brightness(${mix(.38, 1, cheia)})`;
 }
 
-/* ---------- quadro 3D controlado pelo scroll ---------- */
-const N = 60, qs = $('#quadro'), seq = $('#seq'), ctx = seq.getContext('2d'), quadros = Array(N), leg = $$('#legendas>div'); let qAlvo = 0, qAtual = 0, qVisto = -1, pediu = false;
-function carrega() {
-  if (pediu) return; pediu = true;
+/* ---------- quadro 3D: tempo real, na velocidade da tela. Sem WebGL, usa a sequência de imagens da pasta quadro/ ---------- */
+const N = 60, qs = $('#quadro'), c3 = $('#cena3d'), seq = $('#seq'), quadros = [], leg = $$('#legendas>div'); let ctx, cena = null, qp = 0, qv = 0, qVisto = -1, legVista = -1;
+function sequencia() {
+  c3.hidden = true; seq.hidden = false; ctx = seq.getContext('2d');
   const ordem = [...new Set([0, ...[8, 4, 2, 1].flatMap(p => Array.from({ length: Math.ceil(N / p) }, (_, i) => i * p)), N - 1])]; let i = 0;
   const vai = () => { const k = ordem[i++]; if (k === undefined) return; const im = new Image; im.onload = () => { quadros[k] = im; qVisto = -1; vai(); }; im.onerror = vai; im.src = `quadro/${String(k).padStart(3, '0')}.webp`; };
   for (let c = 0; c < 6; c++) vai();
 }
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { carrega(); o.disconnect(); } }, { rootMargin: '250% 0px' }).observe(qs);
-function desenhaQuadro(dt) {
-  const r = qs.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
-  const p = clamp(-r.top / (r.height - innerHeight)); qAlvo = p * (N - 1); qAtual = calmo ? qAlvo : mix(qAtual, qAlvo, 1 - Math.exp(-dt * 11));
-  let k = Math.round(qAtual); if (!quadros[k]) for (let d = 1; d < N; d++) { if (quadros[k - d]) { k -= d; break; } if (quadros[k + d]) { k += d; break; } }
-  if (quadros[k] && k !== qVisto) { qVisto = k; ctx.clearRect(0, 0, 1200, 900); ctx.drawImage(quadros[k], 0, 0, 1200, 900); }
-  const i = p < .13 ? 0 : p < .34 ? 1 : p < .55 ? 2 : p < .77 ? 3 : 4; leg.forEach((e, x) => e.classList.toggle('ativa', x === i));
+async function preparaQuadro() {
+  try {
+    const { criaQuadro } = await import('./quadro3d.js?v=2'); cena = await criaQuadro(c3, { calmo }); c3.classList.add('on'); window.quadro3d = cena;
+    c3.addEventListener('webglcontextlost', () => { cena = null; sequencia(); });
+  } catch (e) { console.info('Sem 3D em tempo real:', e.message); sequencia(); }
+}
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); preparaQuadro(); } }, { rootMargin: '250% 0px' }).observe(qs);
+function desenhaQuadro(t, dt) {
+  const y = scrollY - topo.quadro; if (y < -innerHeight || y > topo.quadroH) return;
+  const alvo = clamp(y / (topo.quadroH - innerHeight));
+  /* mola sem repique: segue o scroll com velocidade contínua, em qualquer taxa de quadros */
+  if (calmo || Math.abs(alvo - qp) > .5) { qp = alvo; qv = 0; }
+  else { const w = 2 / .2, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = qp - alvo, k = (qv + w * d) * dt; qv = (qv - w * k) * e; qp = clamp(alvo + (d + k) * e); }
+  if (cena) cena.desenha(qp, t / 1000, dt);
+  else if (ctx) {
+    let k = Math.round(qp * (N - 1)); if (!quadros[k]) for (let d = 1; d < N; d++) { if (quadros[k - d]) { k -= d; break; } if (quadros[k + d]) { k += d; break; } }
+    if (quadros[k] && k !== qVisto) { qVisto = k; ctx.clearRect(0, 0, 1200, 900); ctx.drawImage(quadros[k], 0, 0, 1200, 900); }
+  }
+  const i = qp < .11 ? 0 : qp < .335 ? 1 : qp < .55 ? 2 : qp < .79 ? 3 : 4; if (i !== legVista) { legVista = i; leg.forEach((e, x) => e.classList.toggle('ativa', x === i)); }
 }
 
 /* ---------- fio de cobre: um só caminho, do começo ao orçamento ---------- */
-const main = $('#main'), svg = $('#fio'), base = $('.fio-base'), vivo = $('.fio-vivo'), ponta = $('.fio-ponta'), halo = $('.fio-halo'); let tab = [], comp = 0, fAtual = 0, mTopo = 0;
+const main = $('#main'), svg = $('#fio'), base = $('.fio-base'), vivo = $('.fio-vivo'), ponta = $('.fio-ponta'); let tab = [], comp = 0, fAtual = 0, mTopo = 0;
 function passaFio() {
   const m = main.getBoundingClientRect(); mTopo = m.top + scrollY; const w = m.width, g = cel ? 9 : Math.max(18, Math.min(46, (w - 1240) / 2 - 30));
   const pts = $$('[data-fio],[data-fio-fim]').map(e => { const b = e.getBoundingClientRect(), f = e.dataset.fio; return { x: f === undefined ? b.left - m.left : f === '0' ? g : f === '1' ? w - g : w * f, y: b.top - m.top, fim: f === undefined }; });
@@ -298,7 +311,7 @@ function passaFio() {
   }
   svg.setAttribute('viewBox', `0 0 ${w} ${m.height}`); base.setAttribute('d', d); vivo.setAttribute('d', d);
   comp = vivo.getTotalLength(); vivo.style.strokeDasharray = `${comp} ${comp}`;
-  tab = []; const passoT = Math.max(12, comp / 900); let topo = -1; for (let l = 0; l <= comp; l += passoT) { const q = vivo.getPointAtLength(l); topo = Math.max(topo + .01, q.y); tab.push([topo, l]); }
+  tab = []; const passoT = Math.max(12, comp / 900); let topo = -1; for (let l = 0; l <= comp; l += passoT) { const q = vivo.getPointAtLength(l); topo = Math.max(topo + .01, q.y); tab.push([topo, l, q.x, q.y]); }
 }
 function acendeFio(dt) {
   if (!tab.length) return; const y = scrollY - mTopo + innerHeight * .62; let a = 0, b = tab.length - 1;
@@ -306,7 +319,7 @@ function acendeFio(dt) {
   const alvo = b === 0 ? 0 : y >= tab.at(-1)[0] ? comp : mix(tab[a][1], tab[b][1], clamp((y - tab[a][0]) / (tab[b][0] - tab[a][0] || 1)));
   if (Math.abs(alvo - fAtual) < .3 && acendeFio.ok) return; acendeFio.ok = 1;
   fAtual = calmo ? alvo : mix(fAtual, alvo, 1 - Math.exp(-dt * 9)); vivo.style.strokeDashoffset = comp - fAtual;
-  const q = vivo.getPointAtLength(fAtual), v = fAtual > 2 ? '' : 'none'; for (const c of [ponta, halo]) { c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); c.style.display = v; }
+  const g = Math.min(fAtual / (tab[1][1] || 1), tab.length - 1), i = Math.min(g | 0, tab.length - 2), A = tab[i], B = tab[i + 1], u = g - i; ponta.style.transform = `translate3d(${mix(A[2], B[2], u)}px,${mix(A[3], B[3], u)}px,0)`; ponta.style.opacity = fAtual > 2 ? 1 : 0;
 }
 
 /* ---------- laço ---------- */
@@ -320,8 +333,8 @@ function rola() {
   onde();
 }
 let ult = performance.now(), yv = -1;
-function laco(t) { const dt = Math.min(.05, (t - ult) / 1000); ult = t; if (scrollY !== yv) { yv = scrollY; rola(); } desenhaHero(t, dt); desenhaQuadro(dt); acendeFio(dt); requestAnimationFrame(laco); }
-let alt = 0; const refaz = () => { mede(); yv = -1; passaFio(); acendeFio.ok = 0; };
+function laco(t) { const dt = Math.min(.05, (t - ult) / 1000); ult = t; if (scrollY !== yv) { yv = scrollY; rola(); } desenhaHero(t, dt); desenhaQuadro(t, dt); acendeFio(dt); requestAnimationFrame(laco); }
+let alt = 0; const refaz = () => { mede(); cena?.mede(); yv = -1; passaFio(); acendeFio.ok = 0; };
 new ResizeObserver(() => { const k = main.offsetHeight + main.offsetWidth * 1e5; if (k !== alt) { alt = k; refaz(); } }).observe(main);
 mede(); document.fonts?.ready.then(refaz); requestAnimationFrame(laco);
 }

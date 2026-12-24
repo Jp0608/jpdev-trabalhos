@@ -34,7 +34,7 @@ main{position:relative}section{position:relative}
 /* fio de cobre */
 #fio{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
 #fio path{fill:none;stroke-linecap:round}.fio-base{stroke:var(--cobre);stroke-width:1.5;opacity:.22}.fio-vivo{stroke:var(--cobre);stroke-width:3}
-.fio-ponta{fill:#fff3df}.fio-halo{fill:var(--cobre);opacity:.4}
+.fio-ponta{position:absolute;z-index:1;left:-4.5px;top:-4.5px;width:9px;height:9px;border-radius:50%;background:#fff3df;box-shadow:0 0 0 8px color-mix(in srgb,var(--cobre) 40%,transparent);pointer-events:none;will-change:transform}
 i[data-fio],i[data-fio-fim]{position:absolute;width:0;height:0}
 
 /* hero */
@@ -69,6 +69,8 @@ h1 .l>span{display:block;animation:sobe 1.1s var(--saida) both 1s}h1 .l+.l>span{
 /* quadro */
 .quadro{height:560svh;background:var(--noite)}
 .quadro-brilho{position:absolute;inset:0;background:radial-gradient(52% 62% at 66% 50%,rgb(150 84 44/.42),transparent 72%)}
+#cena3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease;touch-action:pan-y;cursor:grab}#cena3d.on{opacity:1}#cena3d:active{cursor:grabbing}
+#cena3d[hidden],#seq[hidden]{display:none}.legendas{pointer-events:none}.legendas::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noite) 12%,rgb(15 13 11/.72) 32%,transparent 46%)}
 #seq{position:absolute;right:max(-60px,calc(var(--borda) - 160px));top:50%;translate:0 -50%;width:min(76vw,122svh,1180px);height:auto}
 .legendas>div{position:absolute;left:var(--borda);top:50%;width:min(400px,33vw);translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(16px);filter:blur(5px);transition:opacity .28s ease,transform .5s var(--saida),filter .28s ease,visibility 0s .28s}
 .legendas>div.ativa{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.12s,.12s,.12s,0s}
@@ -164,7 +166,7 @@ footer{padding:clamp(50px,7vw,90px) 0 40px}footer .miolo{display:grid;grid-templ
 .retrato img{aspect-ratio:1/1.08;object-fit:cover;object-position:50% 10%}
 .fatos{gap:12px}.fatos dd{font-size:14px}
 .quadro-brilho{background:radial-gradient(90% 44% at 50% 38%,rgb(150 84 44/.42),transparent 72%)}
-#seq{width:128vw;right:-14vw;top:39%}.legendas>div{top:auto;bottom:7svh;width:auto;right:var(--borda);translate:none}.legendas p{font-size:17px;margin-top:10px}
+.legendas::before{background:linear-gradient(0deg,var(--noite) 20%,rgb(15 13 11/.8) 32%,transparent 46%)}#seq{width:128vw;right:-14vw;top:39%}.legendas>div{top:auto;bottom:7svh;width:auto;right:var(--borda);translate:none}.legendas p{font-size:17px;margin-top:10px}
 .serv-foto{display:none}.dobra img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:18px;margin-bottom:14px}
 .cartaz{height:86svh}.cartaz::after{background:linear-gradient(0deg,var(--noite) 4%,rgb(15 13 11/.78) 42%,transparent 78%)}.setas{display:none}.verMsg{display:flex}.carta{flex-basis:76vw}
 .duvidas{padding-top:96px}.passos{min-height:0;margin-top:26px}.zap-corpo{min-height:200px}
