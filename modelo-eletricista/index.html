@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Davi Moreno, eletricista</title>
+<meta name="claude:search" content="Site de portfólio de um eletricista fictício, feito como modelo para apresentar a clientes. Tem uma lâmpada que a pessoa puxa e que ilumina a sala, um quadro de luz em 3D que se desmonta com o scroll, serviços, trabalhos em estilo catálogo de streaming, dúvidas e um orçamento em perguntas que escreve a mensagem do WhatsApp.">
+<meta name="description" content="Instalação, reforma e manutenção elétrica para casas e comércios. Você fala direto com quem faz.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Davi Moreno, eletricista">
+<meta property="og:description" content="Instalação, reforma e manutenção elétrica. Você fala direto com quem faz.">
+<meta property="og:url" content="https://jp0608.github.io/jpdev-trabalhos/modelo-eletricista/">
+<meta property="og:image" content="https://jp0608.github.io/jpdev-trabalhos/modelo-eletricista/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#orcamento">Ir para o orçamento</a>
+
+<nav class="ilha" id="ilha" aria-label="Principal">
+  <div class="ilha-topo">
+    <a class="ilha-marca" href="#inicio"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0v7M6 7h8v5c3 2 5 4.5 5 8a9 7.5 0 0 1-18 0c0-3.5 2-6 5-8z"/></svg><span data-c="marca">Davi Moreno</span></a>
+    <span class="ilha-onde" id="onde" aria-hidden="true"></span>
+    <button id="abreMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+  </div>
+  <div class="ilha-menu" id="menu" inert>
+    <a href="#quem">Quem faz</a><a href="#quadro">Por dentro</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#duvidas">Dúvidas</a>
+    <a class="botao" href="#orcamento">Pedir orçamento</a>
+  </div>
+</nav>
+
+<main id="main">
+<svg id="fio" aria-hidden="true"><path class="fio-base"/><path class="fio-vivo"/><circle class="fio-halo" r="13"/><circle class="fio-ponta" r="4.5"/></svg>
+
+<section class="hero" id="inicio" data-nome="Início">
+  <div class="palco">
+    <img class="hero-foto" src="img/sala-acesa.webp" alt="" aria-hidden="true">
+    <canvas id="luz" aria-hidden="true"></canvas>
+    <div class="hero-sombra"></div>
+    <div class="lampada" id="lampada" aria-hidden="true"><div class="cabo" id="cabo"></div><div class="bulbo" id="bulbo"><img src="img/lampada-off.webp" alt="" draggable="false"><img id="filamento" src="img/lampada-on.webp" alt="" draggable="false"><b id="brilho"></b></div></div>
+    <div class="hero-texto" id="heroTexto">
+      <h1><span class="l"><span>Elétrica que você</span></span> <span class="l"><span>esquece que existe.</span></span></h1>
+      <p><span data-c="marca">Davi Moreno</span>, eletricista em <span data-c="cidade">Campinas e região</span>. Instalação, reforma e manutenção para casas e comércios.</p>
+      <div class="acoes"><a class="botao" href="#orcamento">Pedir orçamento</a><a class="botao vidro" href="#trabalhos">Ver trabalhos</a></div>
+    </div>
+    <p class="dica" id="dica">Puxe a lâmpada</p>
+    <p class="hero-fim" id="heroFim">Luz boa começa atrás da parede.</p>
+  </div>
+</section>
+
+<section class="quem claro" id="quem" data-nome="Quem faz">
+  <i data-fio="0.5" style="top:0"></i>
+  <div class="miolo quem-grade">
+    <figure class="retrato"><img src="img/retrato.webp" width="1100" height="1375" loading="lazy" alt="Eletricista de capacete amarelo e luvas, de braços cruzados, na frente de um quadro elétrico"></figure>
+    <div class="quem-texto">
+      <h2>Você fala direto com quem faz.</h2>
+      <p class="acende" id="acende">Eu respondo a sua mensagem, vou até a sua casa, olho, meço e explico em português claro o que precisa e o que não precisa. Quem passa o preço é quem aperta o parafuso.</p>
+      <dl class="fatos" id="fatos"></dl>
+    </div>
+  </div>
+  <i data-fio="1" style="top:auto;bottom:90px"></i>
+</section>
+
+<section class="quadro" id="quadro" data-nome="Por dentro">
+  <div class="palco">
+    <div class="quadro-brilho"></div>
+    <canvas id="seq" width="1200" height="900" role="img" aria-label="Quadro de luz em 3D que se desmonta em camadas: porta, tampa, disjuntores, cabos, trilhos e caixa"></canvas>
+    <div class="legendas" id="legendas">
+      <div><h2>O que você não vê é o que faz diferença.</h2><p>Role para abrir um quadro de luz bem montado.</p></div>
+      <div><h3>Cada circuito com nome.</h3><p>Faltou luz no quarto? Você abre a porta e sabe qual disjuntor olhar.</p></div>
+      <div><h3>DR e DPS no lugar.</h3><p>O DR desliga quando a corrente foge, como em um choque. O DPS protege os aparelhos do pico que vem da rua.</p></div>
+      <div><h3>Cabo na cor certa.</h3><p>Azul no neutro, verde no terra, tudo preso e separado. Quem mexer daqui a dez anos vai entender.</p></div>
+      <div><h3>Fecha a porta. E esquece.</h3><p>É assim que uma boa elétrica funciona: em silêncio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos claro" id="servicos" data-nome="Serviços">
+  <i data-fio="0" style="top:60px"></i>
+  <div class="miolo">
+    <h2>O que eu resolvo</h2>
+    <div class="serv-grade"><div class="serv-lista" id="listaServicos"></div><div class="serv-foto" id="fotoServico" aria-hidden="true"></div></div>
+  </div>
+  <i data-fio="0" style="top:auto;bottom:50px"></i>
+</section>
+
+<section class="trabalhos" id="trabalhos" data-nome="Trabalhos">
+  <button class="cartaz" id="cartaz"></button>
+  <div class="trilha-topo miolo"><h2>Trabalhos entregues</h2><div class="setas"><button id="ant" aria-label="Anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prox" aria-label="Próximos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="trilha" id="trilha" tabindex="0" role="region" aria-label="Trabalhos"></div>
+</section>
+
+<section class="duvidas" id="duvidas" data-nome="Dúvidas">
+  <i data-fio="1" style="top:0"></i>
+  <div class="miolo duvidas-grade"><h2>Antes de chamar</h2><div id="listaDuvidas"></div></div>
+  <i data-fio="1" style="top:auto;bottom:90px"></i>
+</section>
+
+<section class="orcamento" id="orcamento" data-nome="Orçamento">
+  <div class="sala" id="sala"><img src="img/sala-acesa.webp" alt="" loading="lazy"></div>
+  <div class="miolo orc-grade">
+    <div class="orc-lado">
+      <h2>Responda quatro perguntas. A&nbsp;mensagem sai pronta.</h2>
+      <div class="passos" id="passos"></div>
+    </div>
+    <div class="zap">
+      <i data-fio-fim></i>
+      <div class="zap-topo"><span class="zap-foto"><img src="img/retrato.webp" alt=""></span><div><b data-c="marca">Davi Moreno</b><small>Sua mensagem no WhatsApp</small></div></div>
+      <div class="zap-corpo"><p class="balao" id="balao" aria-live="polite"></p></div>
+      <a class="botao enviar" id="enviar" target="_blank" rel="noopener" aria-disabled="true">Abrir no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <p class="rodape-marca" data-c="marca">Davi Moreno</p>
+    <p><span data-c="profissao">Eletricista</span> em <span data-c="cidade">Campinas e região</span>.<br><span data-c="horario"></span></p>
+    <p id="aviso">Site de demonstração. Profissional, trabalhos e dados são fictícios. Fotos: Unsplash.</p>
+  </div>
+</footer>
+
+<dialog id="detalhe" aria-labelledby="dNome"><div class="det-foto"><img id="dFoto" alt=""></div>
+  <div class="det-corpo"><div><p class="det-tipo" id="dTipo"></p><h2 id="dNome"></h2><p id="dTexto"></p></div><div><ul id="dItens"></ul><a class="botao" id="dQuero" href="#orcamento">Quero algo assim</a></div></div>
+  <button class="fechar" id="dFecha" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
